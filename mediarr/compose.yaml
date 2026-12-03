@@ -198,14 +198,14 @@ services:
     recyclarr:
         image: recyclarr/recyclarr:9.0.0@sha256:4973d11b18b5ef09fb226f4161eecb16434ff7e6b43c56d50fceb52fb22c66c7
         user: '1000:1000'
-        environment: {!!merge <<: *env, CRON_SCHEDULE: '@daily'}
+        environment: {TZ: Europe/Paris, RECYCLARR_API_KEY_FILE: /run/secrets/recyclarr_api_key}
         volumes: ['recyclarr_config:/config']
         configs: [{source: recyclarr, target: /config/recyclarr.yml}]
-        secrets: [{source: recyclarr_secrets, target: /config/secrets.yml}]
+        secrets: [{source: recyclarr_secrets, target: /config/secrets.yml}, recyclarr_api_key]
         networks: [mediarr-net]
         deploy:
             !!merge <<: *deploy
-            resources: {limits: {memory: 128M}}
+            resources: {limits: {memory: 256M}}
 
 volumes:
     seerr_config: {driver_opts: {type: none, o: bind, device: /data/seerr}}
@@ -232,6 +232,7 @@ secrets:
     radarr_db_password: {name: mediarr_radarr_db_password_v1, external: true}
     sonarr_db_password: {name: mediarr_sonarr_db_password_v1, external: true}
     recyclarr_secrets: {name: mediarr_recyclarr_secrets_v1, external: true}
+    recyclarr_api_key: {name: mediarr_recyclarr_api_key_v1, external: true}
 
 networks:
     mediarr-net: {driver: overlay}
