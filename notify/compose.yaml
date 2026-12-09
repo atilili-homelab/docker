@@ -32,7 +32,7 @@ services:
             test: [CMD-SHELL, 'wget -q --tries=1 http://localhost:80/v1/health -O - | grep -Eo ''"healthy"\s*:\s*true'' || exit 1']
 
     apprise:
-        image: caronc/apprise:2.2.0@sha256:8a7654c329ce3821848b8052ba915bcf5a3e02dd3ce817c8fa1427fb60bdeae7
+        image: caronc/apprise:2.4.0@sha256:f45f635d939ec647b5f99a410020ee8fc17eea122290137072d3b5825af0703f
         environment:
             TZ: Europe/Paris
             APPRISE_STATEFUL_MODE: simple
