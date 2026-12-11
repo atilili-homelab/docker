@@ -1,6 +1,6 @@
 services:
     traefik:
-        image: traefik:v3.8@sha256:df57de92114b9cf54920e1ca4073bdd6745efaad6219316faa79c82f8d9caec5
+        image: traefik:v3.8@sha256:dfa0119fead67882b18e8395ddd0087434c2a7a4bd09352c5bc363072d4075ba
         restart: unless-stopped
         volumes: ['letsencrypt:/letsencrypt']
         configs:
