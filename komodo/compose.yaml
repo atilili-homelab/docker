@@ -8,6 +8,7 @@ services:
         - komodo_oidc_client_secret
         - komodo_webhook_secret
         - komodo_private_key
+        - komodo_encryption_key
         networks: [komodo-net, traefik-lan]
         healthcheck: {test: curl -f http://127.0.0.1:9120 || exit 1, timeout: 10s, start_period: 30s}
         deploy:
@@ -58,6 +59,7 @@ secrets:
     komodo_oidc_client_secret: {name: komodo_oidc_client_secret_v1, external: true}
     komodo_webhook_secret: {name: komodo_webhook_secret_v1, external: true}
     komodo_private_key: {name: komodo_private_key_v1, external: true}
+    komodo_encryption_key: {name: komodo_encryption_key_v1, external: true}
 
 networks:
     komodo-net: {driver: overlay}
