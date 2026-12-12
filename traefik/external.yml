@@ -11,10 +11,6 @@ http:
       rule: "Host(`yoflix.macopla.com`)"
       service: yoflix
 
-    yoflix-dev:
-      rule: "Host(`yoflix-dev.macopla.com`)"
-      service: yoflix-dev
-
     mailcow:
       rule: "Host(`webmail.macopla.com`)"
       service: mailcow
