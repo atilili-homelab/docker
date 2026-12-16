@@ -1,0 +1,11 @@
+name: homelab/jellyfin-images-whitelist
+description: Ignore Jellyfin image 404s so missing artwork does not trigger http-probing
+whitelist:
+  # A movie page loads every cast photo at once: a dozen missing images
+  # (person not yet fetched, chapter thumbnails never extracted) bans the viewer.
+  reason: Jellyfin missing image
+  expression:
+    - >-
+      evt.Meta.traefik_router_name == 'yoflix@file'
+      && evt.Meta.http_status == '404'
+      && evt.Meta.http_path matches '^/Items/[^/]+/Images/'
