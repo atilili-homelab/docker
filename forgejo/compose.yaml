@@ -4,6 +4,7 @@ services:
         restart: unless-stopped
         user: 1000:1000
         env_file: [./forgejo.env]
+        secrets: [forgejo_s3_access_key_id, forgejo_s3_access_key_secret]
         networks: [proxy]
         volumes: ['forgejo-data:/var/lib/gitea', '/etc/localtime:/etc/localtime:ro']
         ports: ['10.86.99.6:2222:2222']
@@ -12,5 +13,8 @@ services:
 
 volumes:
     forgejo-data: {driver_opts: {type: none, o: bind, device: /data/forgejo/data}}
+secrets:
+    forgejo_s3_access_key_id: {file: /etc/docker-secrets/forgejo_s3_access_key_id}
+    forgejo_s3_access_key_secret: {file: /etc/docker_secrets/forgejo_s3_access_key_secret}
 networks:
     proxy: {external: true}
