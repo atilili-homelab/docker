@@ -55,7 +55,7 @@ services:
         healthcheck: {test: [CMD, cscli, lapi, status], timeout: 5s, start_period: 30s}
 
     crowdsec-db:
-        image: postgres:18.7-trixie@sha256:d1c808ec33bc29f4c3cc461e6fb551b6c3573efa740e807b65834d349df1959d
+        image: postgres:18.7-trixie@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
         labels: {backup.db.engine: postgres, backup.db.user: crowdsec}
         command: [postgres, -c, 'timezone=Europe/Paris', -c, 'log_timezone=Europe/Paris']
         environment:

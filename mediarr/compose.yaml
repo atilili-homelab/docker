@@ -29,7 +29,7 @@ x-sonarr: &sonarr
 
 services:
     mediarr-db:
-        image: postgres:18.7-trixie@sha256:d1c808ec33bc29f4c3cc461e6fb551b6c3573efa740e807b65834d349df1959d
+        image: postgres:18.7-trixie@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
         labels: {backup.db.engine: postgres, backup.db.user: postgres}
         environment: [POSTGRES_PASSWORD_FILE=/run/secrets/mediarr_postgres_password]
         configs: [{source: mediarr_init_db, target: /docker-entrypoint-initdb.d/init-db.sh}]
