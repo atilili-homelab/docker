@@ -53,6 +53,12 @@ http:
       middlewares:
         - lan
 
+    s3:
+      rule: "Host(`s3.macopla.com`)"
+      service: s3
+      middlewares:
+        - lan
+
   services:
     yoflix:
       loadBalancer:
@@ -95,6 +101,12 @@ http:
       loadBalancer:
         servers:
           - url: "https://10.86.30.100"
+        serversTransport: insecure
+
+    s3:
+      loadBalancer:
+        servers:
+          - url: "https://10.86.30.100:9000"
         serversTransport: insecure
 
   serversTransports:
