@@ -196,7 +196,7 @@ services:
         healthcheck: {!!merge <<: *healthcheck, test: ['CMD-SHELL', 'curl -f http://127.0.0.1:6767/ping']}
 
     recyclarr:
-        image: recyclarr/recyclarr:9.1.0@sha256:65ddc1e37d3c85c19ac2fc0aacffe02595c805264014754060c418c1bf431691
+        image: recyclarr/recyclarr:9.2.0@sha256:943f593c32a28ef808a29e376adee475ec3fd17bfa85289285e3c5c18a4a1d9b
         user: '1000:1000'
         environment: {TZ: Europe/Paris, RECYCLARR_API_KEY_FILE: /run/secrets/recyclarr_api_key}
         volumes: ['recyclarr_config:/config']
