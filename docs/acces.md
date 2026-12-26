@@ -41,7 +41,10 @@ Authelia pour l'authentification, LLDAP pour les comptes et les groupes.
 - OIDC quand l'appli le supporte, forward auth (`lan-sso`) sinon.
 - 2FA partout : passkey, TOTP ou Duo. Les invités (`friends`) n'ont qu'un mot de
   passe, sur les services qui leur sont ouverts.
-- Accès par groupe (`admins`, `famille`, `friends`), une policy par client OIDC.
+- Accès par groupe (`admins`, `famille`, `friends`, `forge`), une policy par
+  client OIDC.
+- `forge` n'ouvre qu'un client OIDC, Forgejo, en 2FA. Comme tout compte LLDAP,
+  ses membres passent aussi le forward auth.
 - Jellyfin s'authentifie directement sur LLDAP. Les invités créent leur compte
   via Wizarr.
 
