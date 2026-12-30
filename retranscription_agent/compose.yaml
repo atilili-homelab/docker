@@ -1,5 +1,6 @@
 # compose.agent.yml et compose.wsl2.yml sont copiés sans changement depuis
-# yoann/retranscription, au tag des images ci-dessous.
+# yoann/retranscription, au tag des images ci-dessous. start-wsl2.sh vient du
+# commit 8094675 : la version du tag lance les conteneurs avant le socket.
 
 services:
     agent:

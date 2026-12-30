@@ -47,8 +47,9 @@ Passé ce délai, Swarm revient à la version précédente : relancer un « Depl
   et coupe un calcul en cours. Le `_` du nom exclut la stack de « Deploy on
   push ».
 - **Version** : la même que le serveur. Renovate met les images dans une seule
-  PR ; y recopier `compose.agent.yml` et `compose.wsl2.yml` depuis le nouveau
-  tag de `yoann/retranscription`. Déployer l'agent après la migration.
+  PR ; y recopier `compose.agent.yml`, `compose.wsl2.yml` et `start-wsl2.sh`
+  depuis le nouveau tag de `yoann/retranscription`. Déployer l'agent après la
+  migration.
 - **Jeton de l'agent** : `/home/yoann/retranscription/agent`, déposé à la main.
 - **Redémarrage** : `~/demarrage.sh` lance le `start-wsl2.sh` du clone
   (`~/.komodo/repos/docker/retranscription_agent/`). Le script ne relance que

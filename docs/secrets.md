@@ -36,6 +36,9 @@ Jamais de secret en variable d'environnement : il serait visible dans
 Ansible écrit les secrets dans `/etc/docker-secrets/` sur l'hôte, montés en
 fichier ou en `env_file`.
 
+Exception : `deus` n'est pas géré par Ansible, le jeton de l'agent de
+retranscription y est déposé à la main (voir [stacks](stacks.md)).
+
 ## Rotation
 
 1. Nouvelle valeur dans OpenBao.
