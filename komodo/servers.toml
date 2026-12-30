@@ -127,3 +127,17 @@ tags = ["server", "manager"]
 enabled = true
 mem_warning = 90.0
 mem_critical = 99.0
+
+##
+
+[[server]]
+name = "yoann-gpu"
+description = "RTX PRO 6000, machine d'un tiers allumée par intermittence"
+tags = ["server"]
+[server.config]
+enabled = true
+# L'élagage quotidien supprimerait les images des essais lancés hors de Komodo
+auto_prune = false
+send_unreachable_alerts = false
+send_cpu_alerts = false
+send_mem_alerts = false
