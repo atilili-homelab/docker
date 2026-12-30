@@ -24,5 +24,6 @@ executions = [
 name = "Deploy"
 enabled = true
 executions = [
-    { execution.type = "BatchDeployStackIfChanged", execution.params.pattern = "*", enabled = true },
+    # Regex : toutes les stacks, sauf celles dont le nom contient « _ », déployées à la main
+    { execution.type = "BatchDeployStackIfChanged", execution.params.pattern = '\^[^_]*$\', enabled = true },
 ]

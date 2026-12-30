@@ -8,7 +8,8 @@
 2. Le merge dans `main` déclenche un webhook signé vers la procédure Komodo «
    Deploy on push ».
 3. La procédure sync la configuration de Komodo, puis redéploie les stacks
-   modifiées (`BatchDeployStackIfChanged`).
+   modifiées (`BatchDeployStackIfChanged`), sauf celles dont le nom contient
+   `_`, déployées à la main.
 
 Chaque sync ne gère que les ressources qui portent son tag.
 
