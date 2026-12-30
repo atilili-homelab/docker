@@ -40,6 +40,34 @@ if (result.startsWith("MAILCOW_UPDATE=yes")) {
 ##
 
 [[action]]
+name        = "Retranscription cleanup"
+description = "Supprime les dépôts abandonnés depuis plus de 24 h"
+tags        = ["action"]
+[action.config]
+schedule_format = "Cron"
+schedule = "0 0 * * * *"
+schedule_timezone = "Europe/Paris"
+schedule_alert = false
+failure_alert = true
+file_contents = '''
+const command =
+  "docker exec $(docker ps -q -f label=com.docker.swarm.service.name=retranscription_retranscription) " +
+  'python -m django cleanup_uploads; echo "CLEANUP_STATUS=$?"';
+
+const lines: string[] = [];
+await komodo.execute_server_terminal(
+  { server: "niobe", command, init: { command: "bash" } },
+  { onLine: (line) => { lines.push(line); }, onFinish: () => {} },
+);
+
+if (!lines.some((line) => line.trim() === "CLEANUP_STATUS=0")) {
+  throw new Error("Nettoyage impossible :\n" + lines.join("\n"));
+}
+'''
+
+##
+
+[[action]]
 name        = "Technitium update check"
 description = "Notifie quand une nouvelle version de Technitium DNS est publiée"
 tags        = ["action"]

@@ -1,0 +1,73 @@
+services:
+    retranscription:
+        image: forge.macopla.com/yoann/retranscription/server:0.9.0-rc.1@sha256:97dad397b74a81199b6ba0c67379218193a834b835535133fff5d552f62b45f2
+        # Sans le NAS, rien ne doit s'écrire sur le disque du nœud
+        read_only: true
+        environment:
+            CME_HOST: retranscription.macopla.com
+            CME_DRAFT: '1'
+            CME_SECRET_KEY_FILE: /run/secrets/retranscription_django_secret_key
+            PGHOST: retranscription-db
+            PGDATABASE: retranscription
+            PGUSER: retranscription
+            PGPASSWORD_FILE: /run/secrets/retranscription_db_password
+            PGCONNECT_TIMEOUT: '3'
+            # La liaison est chiffrée par le réseau overlay
+            PGSSLMODE: disable
+            # Chaque dépôt passe par un fichier temporaire, jusqu'à 8 Gio
+            TMPDIR: /data/audio
+        volumes: [{type: volume, source: retranscription_audio, target: /data/audio, volume: {nocopy: true}}]
+        secrets: [retranscription_django_secret_key, retranscription_db_password]
+        networks: [traefik-lan, retranscription-net]
+        deploy:
+            update_config: {failure_action: rollback, order: stop-first}
+            restart_policy: {delay: 10s}
+            resources: {limits: {memory: 1024M}}
+            placement: {constraints: [node.labels.tier == apps]}
+            labels:
+                traefik.enable: 'true'
+                traefik.swarm.network: traefik-lan
+                traefik.http.routers.retranscription.rule: Host(`retranscription.macopla.com`)
+                traefik.http.routers.retranscription.middlewares: lan@file
+                traefik.http.services.retranscription.loadbalancer.server.port: 8080
+        # 503 tant que les migrations manquent : start_period laisse le temps de les lancer
+        healthcheck:
+            test:
+            - CMD
+            - python
+            - -c
+            - >-
+                import urllib.request as u;
+                u.urlopen(u.Request('http://127.0.0.1:8080/health/ready',
+                headers={'Host': 'retranscription.macopla.com'}), timeout=5)
+            timeout: 10s
+            start_period: 5m
+
+    retranscription-db:
+        image: postgres:17.12-trixie@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
+        labels: {backup.db.engine: postgres, backup.db.user: retranscription}
+        environment:
+            POSTGRES_USER: retranscription
+            POSTGRES_DB: retranscription
+            POSTGRES_PASSWORD_FILE: /run/secrets/retranscription_db_password
+        volumes: ['retranscription_db:/var/lib/postgresql/data']
+        secrets: [retranscription_db_password]
+        networks: [retranscription-net]
+        deploy:
+            update_config: {failure_action: rollback, order: stop-first}
+            restart_policy: {delay: 10s}
+            resources: {limits: {memory: 256M}}
+            placement: {constraints: [node.labels.tier == database]}
+        healthcheck: {test: [CMD-SHELL, pg_isready -U retranscription -d retranscription], timeout: 10s, start_period: 30s}
+
+volumes:
+    retranscription_audio: {driver_opts: {type: nfs, o: 'addr=nas.macopla.home,nfsvers=4', device: ':/mnt/tank/retranscription/audio'}}
+    retranscription_db: {driver_opts: {type: none, o: bind, device: /data/retranscription/db}}
+
+secrets:
+    retranscription_django_secret_key: {name: retranscription_django_secret_key_v1, external: true}
+    retranscription_db_password: {name: retranscription_db_password_v1, external: true}
+
+networks:
+    traefik-lan: {external: true}
+    retranscription-net: {driver: overlay, driver_opts: {encrypted: 'true'}}

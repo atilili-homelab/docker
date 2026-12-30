@@ -8,6 +8,8 @@ entryPoints:
   websecure:
     address: ":443"
     asDefault: true
+    # Le défaut de 60 s inclut le corps de la requête et coupe les gros dépôts
+    transport: { respondingTimeouts: { readTimeout: 1h } }
     http:
       middlewares: [crowdsec@file]
       tls:

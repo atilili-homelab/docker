@@ -18,9 +18,26 @@ Une stack par dossier, déclarée dans `komodo/stacks.toml`.
 | `wizarr`          | invitations Jellyfin                     | invitations seules sur internet |
 | `notify`          | ntfy, Apprise                            | ntfy sur internet               |
 | `monitoring`      | Prometheus, Loki, Grafana, Alloy         | LAN only                        |
+| `retranscription` | retranscription de réunions              | LAN only                        |
 | `cloudflare-ddns` | IP publique dans le DNS                  | aucune                          |
 
 Placement par label de nœud. Toutes les bases sont sur le même nœud.
+
+### Retranscription
+
+- **Base** : dans la sauvegarde nocturne, comme les autres.
+- **Enregistrements** : sur le NAS, hors PBS. S'ils sont perdus, le texte et les
+  corrections restent dans la base.
+- **Migrations** : jamais au démarrage. À chaque version, sauvegarder la base
+  (`sudo db-backup` sur `dozer`), merger, puis lancer sur `niobe`, dans les
+  5 minutes :
+
+```bash
+docker exec $(docker ps -q -f label=com.docker.swarm.service.name=retranscription_retranscription) \
+  python -m django migrate --noinput
+```
+
+Passé ce délai, Swarm revient à la version précédente : relancer un « Deploy ».
 
 ## Hors Swarm
 

@@ -27,6 +27,14 @@
         "major"
       ],
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "retranscription : migration manuelle à chaque version, jamais d'automerge ; semver pour passer d'une rc à la version officielle",
+      "matchPackageNames": [
+        "forge.macopla.com/yoann/retranscription/**"
+      ],
+      "versioning": "semver",
+      "automerge": false
     }
   ]
 }

@@ -159,6 +159,19 @@ config_files  = [{ path = "ntfy.env", requires = "Redeploy" }]
 ##
 
 [[stack]]
+name        = "retranscription"
+description = "Service de retranscription de réunions"
+tags        = ["stack"]
+[stack.config]
+swarm             = "Prod Swarm"
+linked_repo       = "docker"
+run_directory     = "retranscription"
+registry_provider = "forge.macopla.com"
+registry_account  = "komodo"
+
+##
+
+[[stack]]
 name        = "seedbox"
 description = "Service de gestion de seedbox"
 tags        = ["stack"]
