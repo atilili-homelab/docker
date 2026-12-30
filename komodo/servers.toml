@@ -131,9 +131,9 @@ mem_critical = 99.0
 ##
 
 [[server]]
-name = "yoann-gpu"
-description = "RTX PRO 6000, machine d'un tiers allumée par intermittence"
-tags = ["server"]
+name = "deus"
+description = "Serveur IA Local"
+tags = ["server", "ia"]
 [server.config]
 enabled = true
 # L'élagage quotidien supprimerait les images des essais lancés hors de Komodo
