@@ -167,7 +167,7 @@ swarm             = "Prod Swarm"
 linked_repo       = "docker"
 run_directory     = "retranscription"
 registry_provider = "forge.macopla.com"
-registry_account  = "yoann"
+registry_account  = "komodo"
 
 ##
 
