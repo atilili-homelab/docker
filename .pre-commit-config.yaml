@@ -9,11 +9,11 @@ repos:
     hooks:
       - id: check-yaml
         args: [--allow-multiple-documents]
-        exclude: ^(authelia/configuration|mediarr/recyclarr)\.yml$
+        exclude: ^(authelia/configuration|mediarr/recyclarr|retranscription_agent/compose\.wsl2)\.yml$
       - id: check-yaml
         name: check yaml (syntax only)
         args: [--unsafe]
-        files: ^(authelia/configuration|mediarr/recyclarr)\.yml$
+        files: ^(authelia/configuration|mediarr/recyclarr|retranscription_agent/compose\.wsl2)\.yml$
       - id: check-json
       - id: check-toml
       - id: check-xml

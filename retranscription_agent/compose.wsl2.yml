@@ -1,0 +1,33 @@
+# Override of compose.agent.yml for a machine under WSL2. The CDI hooks write to
+# the root of the container and fail when it is read-only: mount the device and
+# the driver libraries directly instead.
+x-driver: &driver
+  # The driver store as a whole: Windows renames its folder with each driver.
+  - /usr/lib/wsl/drivers:/usr/lib/wsl/drivers:ro
+  - ${CME_WSL_LIB:-/usr/lib/wsl/lib}/libcuda.so.1:/usr/local/nvidia/lib/libcuda.so.1:ro
+  - ${CME_WSL_LIB:-/usr/lib/wsl/lib}/libnvidia-ml.so.1:/usr/local/nvidia/lib/libnvidia-ml.so.1:ro
+  - ${CME_WSL_LIB:-/usr/lib/wsl/lib}/libdxcore.so:/usr/local/nvidia/lib/libdxcore.so:ro
+
+services:
+  # The image already looks for the driver there, after its own CUDA libraries.
+  whisper:
+    devices: !override [/dev/dxg]
+    volumes: *driver
+
+  voices:
+    devices: !override [/dev/dxg]
+    environment:
+      LD_LIBRARY_PATH: /usr/local/nvidia/lib
+    volumes: *driver
+
+  draft:
+    devices: !override [/dev/dxg]
+    environment:
+      LD_LIBRARY_PATH: /usr/local/nvidia/lib
+    volumes: *driver
+
+networks:
+  inference:
+    # Netavark isolates a network through /proc/sys, read-only when the machine
+    # is itself a container. The engines then have access to the network.
+    internal: false

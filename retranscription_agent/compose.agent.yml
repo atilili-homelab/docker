@@ -1,0 +1,110 @@
+services:
+  agent:
+    image: forge.macopla.com/yoann/retranscription/agent:${CME_VERSION:?Set the image version, e.g. 0.2.0-rc.1}
+    restart: unless-stopped
+    depends_on: [whisper, voices]
+    networks: [default, inference]
+    environment:
+      CME_SERVER: ${CME_SERVER:-}
+      CME_AGENT_TOKEN_FILE: /run/secrets/agent
+    secrets: [agent]
+    read_only: true
+    tmpfs:
+      - /tmp:size=9g,mode=1777
+
+  whisper:
+    restart: unless-stopped
+    image: forge.macopla.com/yoann/retranscription/whisper:${CME_VERSION:?Set the image version, e.g. 0.2.0-rc.1}
+    devices: [nvidia.com/gpu=all]
+    environment:
+      CME_GPU: ${CME_GPU:-}
+      CME_WHISPER_MODEL: ${CME_WHISPER_MODEL:-}
+    networks: [inference]
+    volumes:
+      - whisper-model:/models:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=9g,mode=1777
+
+  voices:
+    restart: unless-stopped
+    image: forge.macopla.com/yoann/retranscription/voices:${CME_VERSION:?Set the image version, e.g. 0.2.0-rc.1}
+    devices: [nvidia.com/gpu=all]
+    environment:
+      CME_GPU: ${CME_GPU:-}
+      CME_VOICES_MODEL: ${CME_VOICES_MODEL:-}
+    networks: [inference]
+    volumes:
+      - voices-model:/models:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=9g,mode=1777
+
+  draft:
+    profiles: [draft]
+    restart: unless-stopped
+    image: forge.macopla.com/yoann/retranscription/draft:${CME_VERSION:?Set the image version}
+    devices: [nvidia.com/gpu=all]
+    environment:
+      CME_GPU: ${CME_GPU:-}
+      CME_DRAFT_PROFILE: ${CME_DRAFT_PROFILE:-}
+      CME_DRAFT_MODEL: ${CME_DRAFT_MODEL:-}
+      CME_DRAFT_CONTEXT: ${CME_DRAFT_CONTEXT:-}
+      CME_DRAFT_OPTIONS: ${CME_DRAFT_OPTIONS:-}
+    networks: [inference]
+    volumes:
+      - draft-model:/models:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+
+  install-draft:
+    profiles: [install]
+    image: forge.macopla.com/yoann/retranscription/draft:${CME_VERSION:?Set the image version}
+    command: ["python", "-m", "engine.draft_service", "--download"]
+    environment:
+      CME_DRAFT_PROFILE: ${CME_DRAFT_PROFILE:-}
+      CME_DRAFT_MODEL: ${CME_DRAFT_MODEL:-}
+      CME_DRAFT_CONTEXT: ${CME_DRAFT_CONTEXT:-}
+      CME_DRAFT_OPTIONS: ${CME_DRAFT_OPTIONS:-}
+    volumes:
+      - draft-model:/models
+
+  install-voices:
+    profiles: [install]
+    image: forge.macopla.com/yoann/retranscription/voices:${CME_VERSION:?Set the image version, e.g. 0.2.0-rc.1}
+    environment:
+      HF_HUB_OFFLINE: "0"
+      HF_TOKEN_PATH: /run/secrets/huggingface
+      CME_VOICES_MODEL: ${CME_VOICES_MODEL:-}
+    command: ["python", "-m", "engine.gpu_cli", "--download-voices"]
+    secrets: [huggingface]
+    volumes:
+      - voices-model:/models
+
+  install-whisper:
+    profiles: [install]
+    image: forge.macopla.com/yoann/retranscription/whisper:${CME_VERSION:?Set the image version, e.g. 0.2.0-rc.1}
+    environment:
+      HF_HUB_OFFLINE: "0"
+      # Mounted by hand, only to install a gated model.
+      HF_TOKEN_PATH: /run/secrets/huggingface
+      CME_WHISPER_MODEL: ${CME_WHISPER_MODEL:-}
+    command: ["python", "-m", "engine.gpu_cli", "--download"]
+    volumes:
+      - whisper-model:/models
+
+networks:
+  inference:
+    internal: true
+
+secrets:
+  agent:
+    file: ${CME_AGENT_TOKEN_FILE:-/opt/retranscription/agent}
+  huggingface:
+    file: ${HF_TOKEN_FILE:-/opt/retranscription/huggingface}
+
+volumes:
+  whisper-model:
+  voices-model:
+  draft-model:

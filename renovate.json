@@ -29,10 +29,11 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "retranscription : migration manuelle à chaque version, jamais d'automerge ; semver pour passer d'une rc à la version officielle",
+      "description": "retranscription : serveur et agent dans la même PR ; migration manuelle à chaque version, jamais d'automerge ; semver pour passer d'une rc à la version officielle",
       "matchPackageNames": [
         "forge.macopla.com/yoann/retranscription/**"
       ],
+      "groupName": "retranscription",
       "versioning": "semver",
       "automerge": false
     }

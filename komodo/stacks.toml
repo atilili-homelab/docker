@@ -171,6 +171,33 @@ registry_account  = "komodo"
 
 ##
 
+# Le « _ » du nom exclut la stack de « Deploy on push » (komodo/procedures.toml)
+[[stack]]
+name        = "retranscription_agent"
+description = "Agent GPU et moteurs de la retranscription, déployés à la main"
+tags        = ["stack"]
+[stack.config]
+server            = "deus"
+linked_repo       = "docker"
+run_directory     = "retranscription_agent"
+file_paths        = ["compose.agent.yml", "compose.wsl2.yml", "compose.yaml"]
+# Un autre nom créerait des volumes de modèles vides
+project_name      = "cme-gpu"
+registry_provider = "forge.macopla.com"
+registry_account  = "komodo"
+# compose.agent.yml exige CME_VERSION, mais compose.yaml fixe les images
+environment       = """
+COMPOSE_PROFILES=draft
+CME_VERSION=unused
+CME_SERVER=https://retranscription.macopla.com
+CME_AGENT_TOKEN_FILE=/home/yoann/retranscription/agent
+CME_GPU=GPU-4cd330f9-c93a-7817-cc89-810008da72b2
+CME_WSL_LIB=/usr/lib/x86_64-linux-gnu
+CME_DRAFT_PROFILE=gemma
+"""
+
+##
+
 [[stack]]
 name        = "seedbox"
 description = "Service de gestion de seedbox"

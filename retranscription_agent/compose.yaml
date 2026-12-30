@@ -1,0 +1,24 @@
+# compose.agent.yml et compose.wsl2.yml sont copiés sans changement depuis
+# yoann/retranscription, au tag des images ci-dessous.
+
+services:
+    agent:
+        image: forge.macopla.com/yoann/retranscription/agent:0.9.0-rc.1@sha256:4ffd2cdc72a0c674dede71266434af69be4fc0dc1b418893981980f1f97c9c1c
+
+    whisper:
+        image: forge.macopla.com/yoann/retranscription/whisper:0.9.0-rc.1@sha256:22f4910f3b48cd860e603ad8143ac77cf558e8b230455ac763d3777581e518f5
+
+    voices:
+        image: forge.macopla.com/yoann/retranscription/voices:0.9.0-rc.1@sha256:ec6824c8193d01d042e7920ccfc1541905991a951b1580ee5a2764a7de53a182
+
+    draft:
+        image: forge.macopla.com/yoann/retranscription/draft:0.9.0-rc.1@sha256:1df1ad0e5aabedf399e2787a12005b8a05ab09db3bad49dce496e0c88287fc71
+
+    install-whisper:
+        image: forge.macopla.com/yoann/retranscription/whisper:0.9.0-rc.1@sha256:22f4910f3b48cd860e603ad8143ac77cf558e8b230455ac763d3777581e518f5
+
+    install-voices:
+        image: forge.macopla.com/yoann/retranscription/voices:0.9.0-rc.1@sha256:ec6824c8193d01d042e7920ccfc1541905991a951b1580ee5a2764a7de53a182
+
+    install-draft:
+        image: forge.macopla.com/yoann/retranscription/draft:0.9.0-rc.1@sha256:1df1ad0e5aabedf399e2787a12005b8a05ab09db3bad49dce496e0c88287fc71

@@ -39,16 +39,34 @@ docker exec $(docker ps -q -f label=com.docker.swarm.service.name=retranscriptio
 
 Passé ce délai, Swarm revient à la version précédente : relancer un « Deploy ».
 
+### Agent de retranscription
+
+`retranscription_agent` tourne sur `deus`, sous Podman 4.9 sans systemd.
+
+- **Déploiement** : à la main dans Komodo. Chaque « Deploy » recrée les moteurs
+  et coupe un calcul en cours. Le `_` du nom exclut la stack de « Deploy on
+  push ».
+- **Version** : la même que le serveur. Renovate met les images dans une seule
+  PR ; y recopier `compose.agent.yml` et `compose.wsl2.yml` depuis le nouveau
+  tag de `yoann/retranscription`. Déployer l'agent après la migration.
+- **Jeton de l'agent** : `/home/yoann/retranscription/agent`, déposé à la main.
+- **Redémarrage** : `~/demarrage.sh` lance le `start-wsl2.sh` du clone
+  (`~/.komodo/repos/docker/retranscription_agent/`). Le script ne relance que
+  les conteneurs créés depuis son propre dossier.
+- **`setrlimit RLIMIT_NPROC` au démarrage** : Podman a figé dans le conteneur
+  une limite que la machine n'accorde plus. Relancer un « Deploy ».
+
 ## Hors Swarm
 
-| Stack         | Hôte           | Pourquoi                                |
-| ------------- | -------------- | --------------------------------------- |
-| `jellyfin`    | `link`         | transcodage GPU, non supporté par Swarm |
-| `seedbox`     | `merovingian`  | qBittorrent dans le réseau de gluetun   |
-| `mailcow`     | `persephone`   | structure et outil d'update propres     |
-| `forgejo`     | `controlplane` | sur le VPS, indépendant du cluster      |
-| `gatus`       | `controlplane` | monitoring depuis l'extérieur           |
-| `traefik-vps` | `controlplane` | reverse proxy du VPS                    |
+| Stack                   | Hôte           | Pourquoi                                |
+| ----------------------- | -------------- | --------------------------------------- |
+| `jellyfin`              | `link`         | transcodage GPU, non supporté par Swarm |
+| `seedbox`               | `merovingian`  | qBittorrent dans le réseau de gluetun   |
+| `mailcow`               | `persephone`   | structure et outil d'update propres     |
+| `forgejo`               | `controlplane` | sur le VPS, indépendant du cluster      |
+| `gatus`                 | `controlplane` | monitoring depuis l'extérieur           |
+| `traefik-vps`           | `controlplane` | reverse proxy du VPS                    |
+| `retranscription_agent` | `deus`         | GPU, machine hors du cluster            |
 
 ## Mailcow
 
