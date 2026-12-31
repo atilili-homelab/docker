@@ -185,6 +185,13 @@ file_paths        = ["compose.agent.yml", "compose.wsl2.yml", "compose.yaml"]
 project_name      = "cme-gpu"
 registry_provider = "forge.macopla.com"
 registry_account  = "komodo"
+# Compose envoie à Podman des identifiants vides, que le registre refuse :
+# Podman télécharge lui-même les images avant le déploiement
+auto_pull             = false
+pre_deploy.shell_mode = true
+pre_deploy.command    = """
+docker compose -f compose.agent.yml -f compose.wsl2.yml -f compose.yaml config --images | xargs -n1 podman pull -q
+"""
 # compose.agent.yml exige CME_VERSION, mais compose.yaml fixe les images
 environment       = """
 COMPOSE_PROFILES=draft

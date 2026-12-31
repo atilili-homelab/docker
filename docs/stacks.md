@@ -54,6 +54,8 @@ Passé ce délai, Swarm revient à la version précédente : relancer un « Depl
 - **Redémarrage** : `~/demarrage.sh` lance le `start-wsl2.sh` du clone
   (`~/.komodo/repos/docker/retranscription_agent/`). Le script ne relance que
   les conteneurs créés depuis son propre dossier.
+- **Images** : téléchargées par `podman pull` dans le `pre_deploy` de la stack.
+  « Pull » dans Komodo passe par Compose et échoue (`invalid username/password`).
 - **`setrlimit RLIMIT_NPROC` au démarrage** : Podman a figé dans le conteneur
   une limite que la machine n'accorde plus. Relancer un « Deploy ».
 
