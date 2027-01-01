@@ -18,7 +18,8 @@ déploie les services.
 - **SSO partout** : Authelia et LLDAP, en OIDC ou en forward auth, avec 2FA.
 - **Exposition au cas par cas** : LAN only ou internet, derrière Traefik et
   CrowdSec.
-- **Images pinnées par digest**, mises à jour par Renovate.
+- **Images pinnées par digest**, mises à jour par Renovate, sauf `retranscription`,
+  suivie par tag de version.
 
 ## Architecture
 

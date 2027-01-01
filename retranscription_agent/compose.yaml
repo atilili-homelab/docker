@@ -3,22 +3,22 @@
 
 services:
     agent:
-        image: forge.macopla.com/yoann/retranscription/agent:0.9.0-rc.3@sha256:fa7418b3668c309046efc3fda944b491b7b861bea4f3964d0ba59be6818edcf6
+        image: forge.macopla.com/yoann/retranscription/agent:0.9.0-rc.3
 
     whisper:
-        image: forge.macopla.com/yoann/retranscription/whisper:0.9.0-rc.3@sha256:cdd66e6ad4ab9166c53ecfc15d8505f11920a15b9555479fa3e3fed229a1d1be
+        image: forge.macopla.com/yoann/retranscription/whisper:0.9.0-rc.3
 
     voices:
-        image: forge.macopla.com/yoann/retranscription/voices:0.9.0-rc.3@sha256:e90c487211f5b291729edb936fdbc1951af8a19b1de17a005127a6eccce36cd9
+        image: forge.macopla.com/yoann/retranscription/voices:0.9.0-rc.3
 
     draft:
-        image: forge.macopla.com/yoann/retranscription/draft:0.9.0-rc.3@sha256:2a7cc877f692bfd16d89a6c6122a36cd2ccb4b1e02c7bbc585e00188e2c03206
+        image: forge.macopla.com/yoann/retranscription/draft:0.9.0-rc.3
 
     install-whisper:
-        image: forge.macopla.com/yoann/retranscription/whisper:0.9.0-rc.3@sha256:cdd66e6ad4ab9166c53ecfc15d8505f11920a15b9555479fa3e3fed229a1d1be
+        image: forge.macopla.com/yoann/retranscription/whisper:0.9.0-rc.3
 
     install-voices:
-        image: forge.macopla.com/yoann/retranscription/voices:0.9.0-rc.3@sha256:e90c487211f5b291729edb936fdbc1951af8a19b1de17a005127a6eccce36cd9
+        image: forge.macopla.com/yoann/retranscription/voices:0.9.0-rc.3
 
     install-draft:
-        image: forge.macopla.com/yoann/retranscription/draft:0.9.0-rc.3@sha256:2a7cc877f692bfd16d89a6c6122a36cd2ccb4b1e02c7bbc585e00188e2c03206
+        image: forge.macopla.com/yoann/retranscription/draft:0.9.0-rc.3
