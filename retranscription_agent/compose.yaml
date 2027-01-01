@@ -3,22 +3,22 @@
 
 services:
     agent:
-        image: forge.macopla.com/yoann/retranscription/agent:0.9.0-rc.2@sha256:4c05dda90b6d4686a99da01ed0e48b59be16cead56ca5628a4dc6ebe5c194283
+        image: forge.macopla.com/yoann/retranscription/agent:0.9.0-rc.3@sha256:fa7418b3668c309046efc3fda944b491b7b861bea4f3964d0ba59be6818edcf6
 
     whisper:
-        image: forge.macopla.com/yoann/retranscription/whisper:0.9.0-rc.2@sha256:aac10ba188e094a2b24eb129c1a11a923e12de7b77b5109592a224977d5a042d
+        image: forge.macopla.com/yoann/retranscription/whisper:0.9.0-rc.3@sha256:cdd66e6ad4ab9166c53ecfc15d8505f11920a15b9555479fa3e3fed229a1d1be
 
     voices:
-        image: forge.macopla.com/yoann/retranscription/voices:0.9.0-rc.2@sha256:5503e5e0052e512158c9d7df5fe5dda40cf2db2aacb865724a7d720f425962eb
+        image: forge.macopla.com/yoann/retranscription/voices:0.9.0-rc.3@sha256:e90c487211f5b291729edb936fdbc1951af8a19b1de17a005127a6eccce36cd9
 
     draft:
-        image: forge.macopla.com/yoann/retranscription/draft:0.9.0-rc.2@sha256:9a77f709e3e1926a1614578ffedb2486d8e5812db621c004bbdf8ef744f42f0c
+        image: forge.macopla.com/yoann/retranscription/draft:0.9.0-rc.3@sha256:2a7cc877f692bfd16d89a6c6122a36cd2ccb4b1e02c7bbc585e00188e2c03206
 
     install-whisper:
-        image: forge.macopla.com/yoann/retranscription/whisper:0.9.0-rc.2@sha256:aac10ba188e094a2b24eb129c1a11a923e12de7b77b5109592a224977d5a042d
+        image: forge.macopla.com/yoann/retranscription/whisper:0.9.0-rc.3@sha256:cdd66e6ad4ab9166c53ecfc15d8505f11920a15b9555479fa3e3fed229a1d1be
 
     install-voices:
-        image: forge.macopla.com/yoann/retranscription/voices:0.9.0-rc.2@sha256:5503e5e0052e512158c9d7df5fe5dda40cf2db2aacb865724a7d720f425962eb
+        image: forge.macopla.com/yoann/retranscription/voices:0.9.0-rc.3@sha256:e90c487211f5b291729edb936fdbc1951af8a19b1de17a005127a6eccce36cd9
 
     install-draft:
-        image: forge.macopla.com/yoann/retranscription/draft:0.9.0-rc.2@sha256:9a77f709e3e1926a1614578ffedb2486d8e5812db621c004bbdf8ef744f42f0c
+        image: forge.macopla.com/yoann/retranscription/draft:0.9.0-rc.3@sha256:2a7cc877f692bfd16d89a6c6122a36cd2ccb4b1e02c7bbc585e00188e2c03206
