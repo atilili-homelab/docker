@@ -1,6 +1,6 @@
 services:
     retranscription:
-        image: forge.macopla.com/yoann/retranscription/server:0.9.0-rc.1@sha256:97dad397b74a81199b6ba0c67379218193a834b835535133fff5d552f62b45f2
+        image: forge.macopla.com/yoann/retranscription/server:0.9.0-rc.2@sha256:029ecc1af761de99807a32592fba3b74bf926eaa1754bb6fd846ae58b0c769b4
         # Sans le NAS, rien ne doit s'écrire sur le disque du nœud
         read_only: true
         environment:
